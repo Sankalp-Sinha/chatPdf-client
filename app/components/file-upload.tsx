@@ -6,7 +6,6 @@ import { Button } from '@/components/ui/button';
 const FileUploadComponent: React.FC = () => {
   const [isUploading, setIsUploading] = React.useState<boolean>(false);
   const [uploadStatus, setUploadStatus] = React.useState<'idle' | 'success' | 'error'>('idle');
-  const fileInputRef = React.useRef<HTMLInputElement | null>(null);
 
   const handleFileUploadButtonClick = () => {
     if (isUploading) return;
