@@ -6,7 +6,7 @@ import {
   SignedIn,
 } from '@clerk/nextjs';
 import './globals.css';
-import SignUpPage from './signup/[[...rest]]/page';
+import ConditionalAuth from '@/app/components/conditional-auth';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -25,17 +25,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <ClerkProvider>
       <html lang="en">
-        <body
-          className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-        >
+        <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
           <SignedOut>
-            <SignUpPage />
+            <ConditionalAuth>{children}</ConditionalAuth>
           </SignedOut>
           <SignedIn>{children}</SignedIn>
         </body>

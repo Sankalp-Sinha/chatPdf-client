@@ -4,9 +4,10 @@ export default clerkMiddleware(async (auth, req) => {
   const { pathname } = req.nextUrl;
   
   // Public routes that don't require authentication
-  const publicRoutes = ['/signup', '/sign-in'];
-  const isPublicRoute = publicRoutes.some(route => pathname.startsWith(route));
+  const publicRoutes = ['/signup', '/sign-in', '/'];
+  const isPublicRoute = publicRoutes.some(route => pathname === route || pathname.startsWith(route + '/'));
   
+  // Only protect non-public routes
   if (!isPublicRoute) {
     await auth.protect();
   }
