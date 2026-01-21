@@ -1,5 +1,16 @@
 import { clerkMiddleware } from '@clerk/nextjs/server';
-export default clerkMiddleware();
+
+export default clerkMiddleware(async (auth, req) => {
+  const { pathname } = req.nextUrl;
+  
+  // Public routes that don't require authentication
+  const publicRoutes = ['/signup', '/sign-in'];
+  const isPublicRoute = publicRoutes.some(route => pathname.startsWith(route));
+  
+  if (!isPublicRoute) {
+    await auth.protect();
+  }
+});
 
 export const config = {
   matcher: [
